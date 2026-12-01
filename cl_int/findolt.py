@@ -1,5 +1,7 @@
 from ping3 import ping
 import time
+from flask import current_app
+from concurrent.futures import ThreadPoolExecutor
 
 from db_services.db_cfg import CfgServiceDb
 from cl_olt.huawei_olts import HuaweiGetOltInfo
@@ -10,6 +12,7 @@ from db_services.db_ports import PortsServiceDb
 from db_services.db_onu import OnuServiceDb
 from db_services.db_history import HistoryServiceDb
 from services.get_subs import get_subscriber
+from services.get_onu_from_port import get_onu_from_port
 
 
 class FindOlt:
@@ -109,6 +112,7 @@ class FindOlt:
          
         # Пингуем ОЛТ
         p = ping(f'{self.olt_info.ip_address}')
+
         if p == None or p == False:
             olt_state = 'Не в сети'
         else:
@@ -154,30 +158,60 @@ class FindOlt:
         result = []
 
         if self.PF_HUAWEI in self.olt_info.platform:
-            olt_info = HuaweiGetOltInfo(**self.olt_params) 
+            olt_info = HuaweiGetOltInfo(**self.olt_params)
+            onuonport = OnuServiceDb()
+            onu_list = onuonport.find_onu_on_port(self.olt_id, self.port_oid)
 
         elif self.PF_BDCOM in self.olt_info.platform:
             olt_info = BdcomGetOltInfo(**self.olt_params)
+            onu_list = get_onu_from_port(self.olt_id, self.port_oid)
 
         elif self.PF_CDATA in self.olt_info.platform:
             olt_info = CdataGetOltInfo(**self.olt_params)
             self.port_oid = self.olt_port
-            
-        out_tree = olt_info.ponstatustree(self.olt_id, self.port_oid)
+
+        app = current_app._get_current_object()
+
+        def run_get_subscriber():
+            result = []
+            with app.app_context():
+                for o in onu_list:
+                    get_sub = get_subscriber(o['onu'])
+                    print(get_sub)
+                    result.append(get_sub)
+                return result
+
+        def run_get_ponstatus():
+            with app.app_context():
+                return olt_info.ponstatustree(self.olt_id, self.port_oid)
+
+        with ThreadPoolExecutor(max_workers=2) as executor:
+
+            sub_info_future = executor.submit(run_get_subscriber)
+            ponport_info_future = executor.submit(run_get_ponstatus)
+
+            sub_info = sub_info_future.result()
+            pon_port_info = ponport_info_future.result()
+
+        arr2_dict = {item["onu"]: item for item in pon_port_info}
+
+        out_tree = [
+            {**item, **arr2_dict[item["onu"]]}
+            for item in sub_info
+            if item["onu"] in arr2_dict
+        ]
 
         for h in out_tree:
             HistoryServiceDb().add_history(
-                                    h['onu'], 
-                                    self.olt_info.id, 
-                                    h['onu_status'].replace('ONLINE', 'В сети'), 
-                                    '', 
-                                    h['rx_onu'], 
+                                    h['onu'],
+                                    self.olt_info.id,
+                                    h['onu_status'].replace('ONLINE', 'В сети'),
+                                    '',
+                                    h['rx_onu'],
                                     h['rx_olt']
                                 )
-            sub = get_subscriber(h['onu'])
-            result.append({**h, **sub})
 
-        return result  
+        return out_tree
 
 
     def update_olt(self):

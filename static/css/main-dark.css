@@ -1993,3 +1993,301 @@ hr {
   background: #365b8e;
   color: #fff;
 }
+
+/* =====================================================
+   SETTINGS MENU
+   Единый стиль бокового меню настроек
+   ===================================================== */
+
+.settings-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+  width: min(1400px, calc(100% - 30px));
+  margin: 24px auto 40px;
+}
+
+.settings-sidebar {
+  min-width: 0;
+  padding: 20px;
+  background: var(--app-card);
+  color: var(--app-text);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow);
+}
+
+.settings-sidebar-title {
+  margin: 0 0 16px;
+  padding: 0 0 14px;
+  color: var(--app-primary);
+  border-bottom: 1px solid var(--app-border);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.settings-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.settings-menu-item {
+  margin: 0;
+  padding: 0;
+}
+
+.settings-menu-link {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--app-radius-small);
+  color: var(--app-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-color .15s ease, color .15s ease,
+              border-color .15s ease, transform .15s ease;
+}
+
+.settings-menu-link:hover {
+  color: var(--app-primary);
+  background: var(--app-bg);
+  border-color: var(--app-border);
+  transform: translateX(2px);
+}
+
+.settings-menu-link.active {
+  color: var(--app-accent);
+  background: var(--app-primary);
+  border-color: var(--app-primary);
+}
+
+.settings-menu-link.active:hover {
+  color: var(--app-accent);
+  background: var(--app-primary-hover);
+  border-color: var(--app-primary-hover);
+}
+
+.settings-content {
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .settings-layout {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 16px;
+  }
+
+  .settings-sidebar {
+    padding: 16px;
+  }
+
+  .settings-menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  .settings-menu-link:hover {
+    transform: none;
+  }
+}
+
+.settings-layout {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  margin: 28px 0 48px;
+  padding: 0 clamp(16px, 2vw, 32px);
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+  color: var(--bs-body-color, #212529);
+}
+.settings-sidebar,
+.settings-panel {
+  background: var(--bs-card-bg, var(--bs-body-bg, #fff));
+  color: var(--bs-body-color, #212529);
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  border-radius: 18px;
+  box-shadow: 0 5px 22px rgba(0, 0, 0, .055);
+}
+.settings-sidebar {
+  min-width: 0;
+  padding: 20px 14px;
+  position: sticky;
+  top: 20px;
+}
+.settings-sidebar-title {
+  color: var(--bs-heading-color, var(--bs-body-color, inherit));
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0 10px 14px;
+  margin: 0;
+}
+.settings-sidebar .nav { gap: 5px; }
+.settings-sidebar .nav-link {
+  display: block;
+  color: var(--bs-secondary-color, var(--bs-body-color, #212529));
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color .15s ease, color .15s ease;
+}
+.settings-sidebar .nav-link:hover,
+.settings-sidebar .nav-link:focus-visible {
+  color: var(--bs-emphasis-color, var(--bs-body-color, #212529));
+  background: var(--bs-tertiary-bg, #f1f3f5);
+}
+.settings-sidebar .nav-link.active {
+  color: var(--bs-primary-text-emphasis, #fff);
+  background: var(--bs-primary-bg-subtle, var(--bs-primary, #0d6efd));
+}
+.settings-panel {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: clamp(18px, 2.5vw, 30px);
+  overflow: hidden;
+}
+.settings-panel > header h1,
+.settings-panel > header h2,
+.settings-panel > h1,
+.settings-panel > h2 {
+  color: var(--bs-heading-color, var(--bs-body-color, inherit));
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 700;
+  margin: 0 0 22px;
+}
+.settings-panel header { margin-bottom: 16px; }
+.settings-panel .table-responsive { overflow-x: auto; }
+.settings-panel table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--bs-body-color);
+  --bs-table-border-color: var(--bs-border-color);
+  margin-bottom: 1.25rem;
+  vertical-align: middle;
+}
+.settings-panel .table thead th { white-space: nowrap; }
+.settings-panel form { max-width: 100%; }
+.settings-panel .form-control,
+.settings-panel .form-select { margin-bottom: 12px; }
+.settings-panel .btn { border-radius: 9px; }
+.settings-panel .flash { display: inline-block; margin: 0 0 14px; }
+.settings-panel .row { row-gap: 12px; }
+
+/* Тёмная тема приложения: base.html переключает html[data-theme="dark"]
+   и подключает main-dark.css с палитрой --app-* */
+html[data-theme="dark"] .settings-sidebar,
+html[data-theme="dark"] .settings-panel {
+  background: var(--app-card, #151f32) !important;
+  color: var(--app-text, #e6edf7) !important;
+  border-color: var(--app-border, #2a3950) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .24);
+}
+html[data-theme="dark"] .settings-sidebar-title,
+html[data-theme="dark"] .settings-panel h1,
+html[data-theme="dark"] .settings-panel h2,
+html[data-theme="dark"] .settings-panel h3,
+html[data-theme="dark"] .settings-panel h4,
+html[data-theme="dark"] .settings-panel label,
+html[data-theme="dark"] .settings-panel p,
+html[data-theme="dark"] .settings-panel li,
+html[data-theme="dark"] .settings-panel small,
+html[data-theme="dark"] .settings-panel .form-text {
+  color: var(--app-text, #e6edf7);
+}
+html[data-theme="dark"] .settings-sidebar .nav-link {
+  color: var(--app-muted, #91a0b7);
+}
+html[data-theme="dark"] .settings-sidebar .nav-link:hover,
+html[data-theme="dark"] .settings-sidebar .nav-link:focus-visible {
+  color: var(--app-text, #e6edf7);
+  background: var(--app-primary, #263750);
+}
+html[data-theme="dark"] .settings-sidebar .nav-link.active {
+  color: #fff;
+  background: #315b91;
+}
+html[data-theme="dark"] .settings-panel .form-control,
+html[data-theme="dark"] .settings-panel .form-select,
+html[data-theme="dark"] .settings-panel input,
+html[data-theme="dark"] .settings-panel select,
+html[data-theme="dark"] .settings-panel textarea {
+  color: var(--app-text, #e6edf7) !important;
+  background-color: #101a2b !important;
+  border-color: #3a4b65 !important;
+}
+html[data-theme="dark"] .settings-panel .form-control::placeholder,
+html[data-theme="dark"] .settings-panel input::placeholder,
+html[data-theme="dark"] .settings-panel textarea::placeholder {
+  color: #8292aa !important;
+}
+html[data-theme="dark"] .settings-panel .form-control:focus,
+html[data-theme="dark"] .settings-panel .form-select:focus,
+html[data-theme="dark"] .settings-panel input:focus,
+html[data-theme="dark"] .settings-panel select:focus,
+html[data-theme="dark"] .settings-panel textarea:focus {
+  background-color: #142138 !important;
+  color: #f1f5fb !important;
+  border-color: #638bd1 !important;
+  box-shadow: 0 0 0 3px rgba(99, 139, 209, .18);
+}
+html[data-theme="dark"] .settings-panel .table {
+  --bs-table-color: #dce6f4;
+  --bs-table-bg: #151f32;
+  --bs-table-border-color: #2a3950;
+  --bs-table-striped-bg: #1b2940;
+  --bs-table-hover-bg: #202e45;
+  --bs-table-hover-color: #fff;
+}
+html[data-theme="dark"] .settings-panel .table td,
+html[data-theme="dark"] .settings-panel .table th {
+  color: #dce6f4;
+  border-color: #2a3950;
+}
+html[data-theme="dark"] .settings-panel .card,
+html[data-theme="dark"] .settings-panel .list-group-item,
+html[data-theme="dark"] .settings-panel .modal-content {
+  color: var(--app-text, #e6edf7);
+  background-color: var(--app-card, #151f32);
+  border-color: var(--app-border, #2a3950);
+}
+html[data-theme="dark"] .settings-panel a:not(.btn) {
+  color: #9fc4ff;
+}
+html[data-theme="dark"] .settings-panel hr {
+  border-color: var(--app-border, #2a3950);
+  opacity: 1;
+}
+
+@media (max-width: 850px) {
+  .settings-layout {
+    grid-template-columns: 1fr;
+    padding-inline: 12px;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .settings-sidebar { position: static; padding: 14px; }
+  .settings-sidebar .nav {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  }
+  .settings-panel { padding: 18px 14px; }
+}
+@media (max-width: 480px) {
+  .settings-layout { padding-inline: 10px; }
+  .settings-sidebar .nav { grid-template-columns: 1fr 1fr; }
+  .settings-sidebar .nav-link { font-size: .9rem; padding: 9px; }
+}

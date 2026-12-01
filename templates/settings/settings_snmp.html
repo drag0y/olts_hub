@@ -5,7 +5,7 @@
 {% endblock %}
 
 {% block settings %}
-<div class="container col-md-6 col-lg-6 order-md-last" style="background-color: #FFFFFF; border-radius: 21px 21px 21px 21px;">
+<section class="settings-panel">
   {% for msg in get_flashed_messages() %}
     {% if "error" in msg.result %}
       <h3 class="text-center">
@@ -26,7 +26,7 @@
     <h1 class="text-center fw-bold">Глобальные настройки SNMP</h1>
   </header>
   <form method="post">
-    <table class="table">
+    <div class="table-responsive"><table class="table">
       <thead class="table-dark">
         <tr>
           <th scope="row">Параметр</th>
@@ -112,10 +112,10 @@
           >
         </td>
       </tr>
-    </table>
+    </table></div>
 
     <input type="submit" class="btn btn-success" value="Сохранить изменения">
     <p></p>
   </form>
-</div>
+</section>
 {% endblock %}

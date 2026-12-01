@@ -1,151 +1,318 @@
-{% extends 'settings/settings_base.html' %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="color-scheme" content="light dark">
 
-{% block title %}
-Редактирование пользователя
-{% endblock %}
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
 
-{% block settings %}
+    <title>{% block title %}{% endblock %}</title>
 
-<div class="container col-md-5 col-lg-5 order-md-last" style="background-color: #FFFFFF; border-radius: 21px 21px 21px 21px;">
-    <form method="post">
+    <!-- Устанавливаем тему до загрузки CSS, чтобы избежать мигания -->
+    <script>
+        (() => {
+            try {
+                const savedTheme = localStorage.getItem('olts-hub-theme');
+                const theme = savedTheme === 'dark' ? 'dark' : 'light';
+                document.documentElement.dataset.theme = theme;
+                document.documentElement.style.colorScheme = theme;
+            } catch (error) {
+                document.documentElement.dataset.theme = 'light';
+            }
+        })();
+    </script>
 
-  {% for msg in get_flashed_messages() %}
-    {% if "error" in msg.result %}
-      <h3 class="text-center">
-        <span class="flash badge text-bg-danger">
-          {{msg.message}}
-        </span>
-      </h3>
-    {% else %}
-	  <h3 class="text-center">
-        <span class="flash badge text-bg-success">
-          {{msg.message}}
-        </span>
-      </h3>
-	{% endif %}
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/bootstrap.css') }}">
+    <link id="mainThemeStylesheet"
+          rel="stylesheet"
+          href="{{ url_for('static', filename='css/main.css') }}">
 
-  {% endfor %}
- <header>
-        <h1 class="text-center fw-bold">Редактирование пользователя</h1>
-    </header>
-    <table class="table">
-      
-            <tr>
-              <td><b>Имя пользователя</b></td>
-              <td>
-                <input 
-                  type="text"
-                  oninput="this.value = this.value.replace(/[а-яёА-ЯЁ]/g, '')"
-                  name="username" 
-                  id="username" 
-                  class="form-control" 
-                  value="{{ user.username }}" 
-                  placeholder="Введите имя пользователя"
-                >
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <b>
-                  Группа
-                </b>
-                <br>
-                <small style="color: gray;">
-                  {{ user.groupname }}
-                </small>
-              </td>
-              <td>
-                <select 
-                  class="form-select mb-4" 
-                  name="group_id" 
-                  id="group_id"
-                  >
-                    <option selected value="None">
-                      Выберите группу
-                    </option>
-                      {% for g in groups %}
-                    <option value="{{ g.id }}">
-                      {{ g.group_name }}
-                    </option>
-                      {% endfor %}
-                </select>
-              </td>
-            </tr>
-            <tr>
-              <td>
-                <b>
-                  Привилегии
-                </b>
-                <br>
-                <small style="color: gray;">
-                  {{ user.privilage }}
-                </small>
-              </td>
-              <td>
-                <select 
-                  class="form-select mb-4" 
-                  name="privilage" 
-                  id="privilage"
-                  >
-                    <option selected value="None">Права пользователя</option>
-                    <option value="Administrator">Administrator</option>
-                    <option value="Operator">Operator</option>
-                </select>
-              </td>
-            </tr>
-            <tr>
-              <td><b>Телеграм ID</b></td>
-              <td>
-                <input 
-                  type="text"
-                  oninput="this.value = this.value.replace(/[а-яёА-ЯЁ]/g, '')"
-                  name="telegram_id" 
-                  id="telegram_id" 
-                  class="form-control" 
-                  value="{{ user.telegram_id }}" 
-                  placeholder="Введите телеграм ID пользователя"
-                >
-              </td>
-            </tr>
-            <tr>
-              <td><b>MAX ID</b></td>
-              <td>
-                <input 
-                  type="text"
-                  oninput="this.value = this.value.replace(/[а-яёА-ЯЁ]/g, '')"
-                  name="max_id" 
-                  id="max_id" 
-                  class="form-control" 
-                  value="{{ user.max_id }}" 
-                  placeholder="Введите MAX ID пользователя"
-                >
-              </td>
-            </tr>
-    </table>
-    <header>
-    <h5 class="text-left fw-bold">Смена пароля</h5>
-  </header>
-  
-    <input 
-      type="password"  
-      name="psw" 
-      id="psw" 
-      class="form-control" 
-      placeholder="Введите пароль (не менее 8-и символов)"
-    >
-    <br>
-    <input 
-      type="password" 
-      name="psw_repeat" 
-      id="psw_repeat" 
-      class="form-control" 
-      placeholder="Повторите пароль"
-    >
-  <br>
-	<input type="submit" class="btn btn-success" value="Сохранить">
-    </form>
-<br>
-</div>
-</div>
-</div>
-{% endblock %}
+    <script src="{{ url_for('static', filename='js/main.js') }}" type="module" defer></script>
+
+    <style>
+        /* Базовые стили кнопки темы — не зависят от файлов основной темы */
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 38px;
+            padding: 6px 12px;
+            border: 1px solid rgba(255, 255, 255, .35);
+            border-radius: 8px;
+            background: transparent;
+            color: #fff;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background .2s ease, border-color .2s ease;
+            white-space: nowrap;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, .12);
+            border-color: rgba(255, 255, 255, .65);
+        }
+
+        .theme-toggle:focus-visible {
+            outline: 2px solid #ffc107;
+            outline-offset: 3px;
+        }
+
+        .theme-toggle-icon {
+            font-size: 17px;
+            line-height: 1;
+        }
+
+        body {
+            min-height: 100vh;
+            padding-top: 76px;
+            padding-bottom: 58px;
+        }
+
+        .app-navbar .navbar-brand img {
+            display: block;
+            max-width: 85px;
+            height: auto;
+        }
+
+        .app-navbar .navbar-collapse {
+            align-items: center;
+        }
+
+        .app-footer {
+            z-index: 1020;
+        }
+
+        /* Панель поиска */
+        .app-search {
+            min-width: 0;
+        }
+
+        .app-search .form-control {
+            min-width: 0;
+            min-height: 40px;
+            border-radius: 8px;
+            transition: background-color .2s ease, color .2s ease,
+                        border-color .2s ease, box-shadow .2s ease;
+        }
+
+        .app-search .btn {
+            min-height: 40px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        /* Светлая тема */
+        html[data-theme="light"] .app-search .form-control {
+            background-color: #fff;
+            color: #212529;
+            border-color: #ced4da;
+        }
+
+        html[data-theme="light"] .app-search .form-control::placeholder {
+            color: #6c757d;
+            opacity: 1;
+        }
+
+        html[data-theme="light"] .app-search .form-control:focus {
+            background-color: #fff;
+            color: #212529;
+            border-color: #86b7fe;
+            box-shadow: 0 0 0 .2rem rgba(13, 110, 253, .18);
+        }
+
+        /* Тёмная тема */
+        html[data-theme="dark"] .app-search .form-control {
+            background-color: #101a2b !important;
+            color: #e6edf7 !important;
+            border-color: #3a4b65 !important;
+            color-scheme: dark;
+        }
+
+        html[data-theme="dark"] .app-search .form-control::placeholder {
+            color: #9aaac0 !important;
+            opacity: 1;
+        }
+
+        html[data-theme="dark"] .app-search .form-control:focus {
+            background-color: #142138 !important;
+            color: #f1f5fb !important;
+            border-color: #638bd1 !important;
+            box-shadow: 0 0 0 3px rgba(99, 139, 209, .2) !important;
+        }
+
+        html[data-theme="dark"] .app-search .btn-outline-warning {
+            color: #ffc857;
+            border-color: #b88925;
+            background-color: transparent;
+        }
+
+        html[data-theme="dark"] .app-search .btn-outline-warning:hover,
+        html[data-theme="dark"] .app-search .btn-outline-warning:focus {
+            color: #151b26;
+            background-color: #ffc857;
+            border-color: #ffc857;
+        }
+
+        @media (max-width: 991.98px) {
+            body {
+                padding-top: 68px;
+            }
+
+            .app-navbar .navbar-collapse {
+                padding: 12px 0;
+            }
+
+            .app-navbar .nav {
+                flex-direction: column;
+            }
+
+            .app-navbar .navbar-nav {
+                margin-top: 10px;
+            }
+
+            .theme-toggle {
+                margin-top: 8px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .theme-toggle {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top app-navbar"
+         aria-label="Основная навигация">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="/" aria-label="OLTs HUB — главная">
+                <img src="{{ url_for('static', filename='images/ontmonitoring_logo.png') }}"
+                     width="85"
+                     alt="OLTs HUB">
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarContent"
+                    aria-controls="navbarContent"
+                    aria-expanded="false"
+                    aria-label="Открыть меню">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav me-lg-3 mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="/">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/settings/profile">Настройки</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/help">Справка</a>
+                    </li>
+                </ul>
+
+                <form class="d-flex flex-grow-1 me-lg-3 mb-2 mb-lg-0 app-search"
+                      role="search"
+                      method="post"
+                      action="/">
+                    <input name="searchonu"
+                           id="searchonu"
+                           class="form-control me-2"
+                           type="search"
+                           placeholder="Введите MAC или SN"
+                           aria-label="Поиск по MAC или SN">
+                    <button class="btn btn-outline-warning" type="submit">Поиск</button>
+                </form>
+
+                <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2">
+                    <button class="theme-toggle"
+                            type="button"
+                            id="themeToggle"
+                            aria-label="Переключить на тёмную тему"
+                            aria-pressed="false"
+                            title="Переключить тему">
+                        <span class="theme-toggle-icon" id="themeToggleIcon" aria-hidden="true">🌙</span>
+                        <span id="themeToggleText">Тёмная тема</span>
+                    </button>
+
+                    <a href="/logout" class="btn btn-secondary">Выход</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        {% block body %}{% endblock %}
+    </main>
+
+    <footer class="app-footer">
+        <nav class="navbar fixed-bottom navbar-expand-sm navbar-dark bg-dark py-2"
+             aria-label="Информация о приложении">
+            <div class="container-fluid justify-content-center">
+                <span class="navbar-text text-white">
+                    <small>OLTs HUB {{ version }} © 2026 by Drag0y</small>
+                </span>
+            </div>
+        </nav>
+    </footer>
+
+    <script>
+        (() => {
+            const button = document.getElementById('themeToggle');
+            const icon = document.getElementById('themeToggleIcon');
+            const text = document.getElementById('themeToggleText');
+            const stylesheet = document.getElementById('mainThemeStylesheet');
+
+            if (!button || !stylesheet) return;
+
+            const lightCss = "{{ url_for('static', filename='css/main.css') }}";
+            const darkCss = "{{ url_for('static', filename='css/main-dark.css') }}";
+
+            function applyTheme(theme) {
+                const isDark = theme === 'dark';
+
+                document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+                document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+
+                stylesheet.href = isDark ? darkCss : lightCss;
+
+                try {
+                    localStorage.setItem('olts-hub-theme', isDark ? 'dark' : 'light');
+                } catch (error) {
+                    // Тема продолжит работать до перезагрузки страницы.
+                }
+
+                button.setAttribute('aria-pressed', String(isDark));
+                button.setAttribute(
+                    'aria-label',
+                    isDark ? 'Переключить на светлую тему' : 'Переключить на тёмную тему'
+                );
+                button.title = isDark
+                    ? 'Переключить на светлую тему'
+                    : 'Переключить на тёмную тему';
+
+                if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+                if (text) text.textContent = isDark ? 'Светлая тема' : 'Тёмная тема';
+            }
+
+            // Синхронизируем кнопку с темой, выбранной в начале загрузки.
+            applyTheme(document.documentElement.dataset.theme || 'light');
+
+            button.addEventListener('click', () => {
+                const currentTheme = document.documentElement.dataset.theme || 'light';
+                applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+            });
+        })();
+    </script>
+</body>
+</html>

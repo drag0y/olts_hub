@@ -7,7 +7,7 @@
 {% block settings %}
 
 
-<div class="container col-md-7 col-lg-7 order-md-last" style="background-color: #FFFFFF; border-radius: 21px 21px 21px 21px;">
+<section class="settings-panel">
 
   {% for msg in get_flashed_messages() %}
     {% if "error" in msg.result %}
@@ -39,6 +39,5 @@
       </a>
     </div>
   </div>
-</div>
-
+</section>
 {% endblock %}

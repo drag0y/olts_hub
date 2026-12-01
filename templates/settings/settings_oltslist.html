@@ -13,7 +13,7 @@
   </div>
 </div>
 
-<div class="container col-md-7 col-lg-7 order-md-last" style="background-color: #FFFFFF; border-radius: 21px 21px 21px 21px;">
+<section class="settings-panel">
  
   <div class="row">
     <div class="col-md-6" style="text-align: left;">
@@ -75,7 +75,7 @@
 
   {% endfor %}
 
-    <table class="table">
+    <div class="table-responsive"><table class="table">
       <thead class="table-dark">
         <tr>
           <th scope="row">ID</th>
@@ -138,7 +138,7 @@ filter.addEventListener('input', (event) => {
     function toHTML(olt){
       
       return `
-      <table class="table">
+      <div class="table-responsive"><table class="table">
       <tr>
           <th scope="row">
             <h6 class="badge bg-dark text-warning rounded-pill my-0">
@@ -164,7 +164,7 @@ filter.addEventListener('input', (event) => {
      </div>
           </td>
           </tr>
-          </table>
+          </table></div>
       `
     }
 
@@ -176,11 +176,11 @@ filter.addEventListener('input', (event) => {
 </tbody>
      
 
-    </table>
+    </table></div>
 
   </ul>
 
-</div>
+</section>
 <script>
 function showSpinner() {
   const overlay = document.getElementById('spinner-overlay');

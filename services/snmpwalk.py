@@ -17,11 +17,20 @@ class SnmpWalk:
         Метод для получения данных по SNMP через snmpwalk
         '''
         snmpget_out = []
-        
-        snmpget_cmd = f'snmpwalk -c {self.snmp_community} -v2c {self.host_ip} {self.oid}'
-#        print(snmpget_cmd)
-        cmd = snmpget_cmd.split()
-        process = subprocess.Popen(cmd, stdout=subprocess.PIPE)
+
+        cmd = [
+            'snmpwalk',
+            '-v2c',
+            '-t', '2',
+            '-r', '1',
+            '-c', self.snmp_community,
+            self.host_ip, self.oid
+        ]
+#        print(cmd)
+        process = subprocess.Popen(
+            cmd, 
+            stdout=subprocess.PIPE,
+        )
 #        process.wait(timeout=5)
 
         while True:

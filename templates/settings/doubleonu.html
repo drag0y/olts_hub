@@ -6,14 +6,15 @@
 
 {% block settings %}
 
-<div class="container col-md-7 col-lg-7 order-md-last" style="background-color: #FFFFFF; border-radius: 21px 21px 21px 21px;">
+<section class="settings-panel">
   <h4 class="d-flex justify-content-between align-items-center mb-3">
     <span class="fw-bold">Повторяющиеся ОНУ</span>
     <span class="badge bg-black rounded-pill text-warning">EPON</span>
   </h4>
   
   <ul class="list-group mb-3">
-    <table class="table">
+    <div class="table-responsive">
+      <table class="table">
       <thead class="table-dark">
         <tr>
           <th scope="col">ОНУ</th>
@@ -26,8 +27,7 @@
           <tr>
             <td>
               <a 
-                href="/onuinfo/{{ item.onu }}" 
-                class="link-dark" 
+                href="/onuinfo/{{ item.onu }}"
                 type="submit"
               >
               {{ item.onu }}
@@ -37,7 +37,7 @@
           </tr>
         </tbody>
       {% endfor %}
-    </table>
+    </table></div>
   </ul>
 
 <br>
@@ -48,7 +48,7 @@
   </h4>
   
   <ul class="list-group mb-3">
-    <table class="table">
+    <div class="table-responsive"><table class="table">
       <thead class="table-dark">
         <tr>
           <th scope="col">ОНУ</th>
@@ -62,7 +62,6 @@
             <td>
               <a 
                 href="/onuinfo/{{ item.onu }}" 
-                class="link-dark" 
                 type="submit"
               >
               {{ item.onu }}
@@ -72,9 +71,9 @@
           </tr>
         </tbody>
       {% endfor %}
-    </table>
+    </table></div>
   </ul>
-</div>
+</section>
 <button id="scrollTopBtn">↑</button>
 <script>
 const scrollBtn = document.getElementById("scrollTopBtn")

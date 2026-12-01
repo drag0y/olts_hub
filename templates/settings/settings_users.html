@@ -5,7 +5,7 @@
 {% endblock %}
 
 {% block settings %}
-<div class="container col-md-5 col-lg-5 order-md-last" style="background-color: #FFFFFF; border-radius: 21px 21px 21px 21px;">
+<section class="settings-panel">
 
   {% for msg in get_flashed_messages() %}
     {% if "error" in msg.result %}
@@ -27,7 +27,7 @@
     <h1 class="text-center fw-bold">Пользователи</h1>
   </header>
 
-<table class="table">
+<div class="table-responsive"><table class="table">
   <thead class="table-dark">
     <tr>
       <th scope="row">Пользователь</th>
@@ -65,7 +65,7 @@
       </tr>
     </tbody>
   {% endfor %}
-</table>
+</table></div>
 <br>
 
 <header>
@@ -135,5 +135,5 @@
   >  
   <p></p>
 </form>
-</div>
+</section>
 {% endblock %}

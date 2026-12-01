@@ -1,6 +1,7 @@
-from flask import render_template, redirect, flash, g
+from flask import render_template, redirect, flash, g, Blueprint, current_app
 from flask_login import current_user
-from flask import Blueprint
+from concurrent.futures import ThreadPoolExecutor
+
 
 from cl_int.findolt import FindOlt
 from cl_int.findonu import FindOnu
@@ -49,13 +50,30 @@ def onuinfo(onu):
     Информация об ОНУ 
     '''
     try:
+        app = current_app._get_current_object()
+
         userid = current_user.get_id()
         userinfo = UsersServiceDb().get_user(userid)
         onurequest = FindOnu(onu, userinfo)
-        sub_info = get_subscriber(onu)
-        onu_info = onurequest.onuinfo()
+
+        def run_get_subscriber():
+            with app.app_context():
+                return get_subscriber(onu)
+
+        def run_onuinfo():
+            with app.app_context():
+                return onurequest.onuinfo()
+
+        with ThreadPoolExecutor(max_workers=2) as executor:
+
+            sub_info_future = executor.submit(run_get_subscriber)
+            onu_info_future = executor.submit(run_onuinfo)
+
+            sub_info = sub_info_future.result()
+            onu_info = onu_info_future.result()
+
         return render_template('/onuinfo.html', onu_info=onu_info, sub_info=sub_info)
-    
+
     except TypeError:
         onu = f"Неправильный мак или серийный номер: {onu}"
         return render_template("/onunotfound.html", onu=onu)
@@ -63,7 +81,7 @@ def onuinfo(onu):
     except ValueError:
         onu = f"Ону {onu} не найдена"
         return render_template("/onunotfound.html", onu=onu)
-    
+
 
 @onuinfo_bp.route("/<int:oltid>/<string:onu>/catvon")
 def onu_catvon(oltid, onu):

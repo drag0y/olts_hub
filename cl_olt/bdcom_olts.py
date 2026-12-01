@@ -5,6 +5,7 @@ from services.hextodec import convert
 from db_services.db_ports import PortsServiceDb
 from db_services.db_onu import OnuServiceDb
 from cl_olt.oltbase import GetOltInfoBase
+from services.get_onu_from_port import get_onu_from_port
 
 
 class BdcomGetOltInfo(GetOltInfoBase):
@@ -130,44 +131,46 @@ class BdcomGetOltInfo(GetOltInfoBase):
         parse_downtime = r'STRING: (?P<downtime>.+)'
 
         # ---- Ищем порт олта
-        onuonport = PortsServiceDb()
-        portinfo = onuonport.find_port_by_oid(olt_id, port_oid)
-        for p in portinfo:
-            portonu_out = p.pon_port
+        # onuonport = PortsServiceDb()
+        # portinfo = onuonport.find_port_by_oid(olt_id, port_oid)
+        # for p in portinfo:
+        #     portonu_out = p.pon_port
 
-        onuonport = PortsServiceDb()
-        getallonu = onuonport.find_port(olt_id, f"{portonu_out}:%")
+        # onuonport = PortsServiceDb()
+        # getallonu = onuonport.find_port(olt_id, f"{portonu_out}:%")
 
-        oltportinfo = []
-        for onu in getallonu:
+        # oltportinfo = []
+        # for onu in getallonu:
             
-        # Делаем список со словарями в которых пон порт с индексом ону, oid порта
-            oltportinfo.append(
-                {
-                    'ponport': onu.pon_port,
-                    'portoid': onu.port_oid, 
-                }
-            )
-        db_onuinfo = []
+        # # Делаем список со словарями в которых пон порт с индексом ону, oid порта
+        #     oltportinfo.append(
+        #         {
+        #             'ponport': onu.pon_port,
+        #             'portoid': onu.port_oid, 
+        #         }
+        #     )
+        # db_onuinfo = []
 
-        for o in oltportinfo:
-            # Создаём список со словарями, в которых информация об ОНУ из БД
-            onuid = o['ponport'].split(':')[1]
-            ponport = o['ponport'].split(':')[0]
+        # for o in oltportinfo:
+        #     # Создаём список со словарями, в которых информация об ОНУ из БД
+        #     onuid = o['ponport'].split(':')[1]
+        #     ponport = o['ponport'].split(':')[0]
 
-            sqlgetonu = OnuServiceDb()
-            getonu = sqlgetonu.find_onu_on_port(olt_id, o['portoid'])
+        #     sqlgetonu = OnuServiceDb()
+        #     getonu = sqlgetonu.find_onu_on_port(olt_id, o['portoid'])
 
-            for ol in getonu:
-                db_onuinfo.append(
-                    {
-                    'id' :     onuid,
-                    'onu':     ol['onu'],
-                    'ponport': ponport,
-                    "portoid": o['portoid'], 
-                    }
-                )
+        #     for ol in getonu:
+        #         db_onuinfo.append(
+        #             {
+        #             'id' :     onuid,
+        #             'onu':     ol['onu'],
+        #             'ponport': ponport,
+        #             "portoid": o['portoid'], 
+        #             }
+        #         )
         
+        db_onuinfo = get_onu_from_port(olt_id, port_oid)
+
         # Получаем статус с дерева
         out_tree = []
         for oi in db_onuinfo:

@@ -2,10 +2,11 @@
 
 {% block title %}
 Настройки API
+</section>
 {% endblock %}
 
 {% block settings %}
-<div class="container col-md-6 col-lg-6 order-md-last" style="background-color: #FFFFFF; border-radius: 21px 21px 21px 21px;">
+<section class="settings-panel">
   {% for msg in get_flashed_messages() %}
     {% if "error" in msg.result %}
       <h3 class="text-center">
@@ -29,7 +30,7 @@
     <h3 class="text-center fw-bold">Токены</h1>
   </header>
 
-  <table class="table">
+  <div class="table-responsive"><table class="table">
   <thead class="table-dark">
     <tr>
       <th scope="row">Токен</th>
@@ -56,7 +57,7 @@
       </tr>
     </tbody>
   {% endfor %}
-</table>
+</table></div>
 <br>
 <a 
   href="/settings/tokens/create" 

@@ -1496,3 +1496,197 @@ to { transform: rotate(360deg); }
     .pon-stat { padding: 11px 13px; }
     .pon-card { padding: 13px; }
 }
+
+/* =====================================================
+   SETTINGS MENU
+   Единый стиль бокового меню настроек
+   ===================================================== */
+
+.settings-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+  width: min(1400px, calc(100% - 30px));
+  margin: 24px auto 40px;
+}
+
+.settings-sidebar {
+  min-width: 0;
+  padding: 20px;
+  background: var(--app-card);
+  color: var(--app-text);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow);
+}
+
+.settings-sidebar-title {
+  margin: 0 0 16px;
+  padding: 0 0 14px;
+  color: var(--app-primary);
+  border-bottom: 1px solid var(--app-border);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.settings-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.settings-menu-item {
+  margin: 0;
+  padding: 0;
+}
+
+.settings-menu-link {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--app-radius-small);
+  color: var(--app-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-color .15s ease, color .15s ease,
+              border-color .15s ease, transform .15s ease;
+}
+
+.settings-menu-link:hover {
+  color: var(--app-primary);
+  background: var(--app-bg);
+  border-color: var(--app-border);
+  transform: translateX(2px);
+}
+
+.settings-menu-link.active {
+  color: var(--app-accent);
+  background: var(--app-primary);
+  border-color: var(--app-primary);
+}
+
+.settings-menu-link.active:hover {
+  color: var(--app-accent);
+  background: var(--app-primary-hover);
+  border-color: var(--app-primary-hover);
+}
+
+.settings-content {
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .settings-layout {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 16px;
+  }
+
+  .settings-sidebar {
+    padding: 16px;
+  }
+
+  .settings-menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  .settings-menu-link:hover {
+    transform: none;
+  }
+}
+
+.settings-layout {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  margin: 28px 0 48px;
+  padding: 0 clamp(16px, 2vw, 32px);
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+  color: var(--bs-body-color, #212529);
+}
+.settings-sidebar,
+.settings-panel {
+  background: var(--bs-card-bg, var(--bs-body-bg, #fff));
+  color: var(--bs-body-color, #212529);
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  border-radius: 18px;
+  box-shadow: 0 5px 22px rgba(0, 0, 0, .055);
+}
+.settings-sidebar {
+  min-width: 0;
+  padding: 20px 14px;
+  position: sticky;
+  top: 20px;
+}
+.settings-sidebar-title {
+  color: var(--bs-heading-color, var(--bs-body-color, inherit));
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0 10px 14px;
+  margin: 0;
+}
+.settings-sidebar .nav { gap: 5px; }
+.settings-sidebar .nav-link {
+  display: block;
+  color: var(--bs-secondary-color, var(--bs-body-color, #212529));
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color .15s ease, color .15s ease;
+}
+.settings-sidebar .nav-link:hover,
+.settings-sidebar .nav-link:focus-visible {
+  color: var(--bs-emphasis-color, var(--bs-body-color, #212529));
+  background: var(--bs-tertiary-bg, #f1f3f5);
+}
+.settings-sidebar .nav-link.active {
+  color: var(--bs-primary-text-emphasis, #fff);
+  background: var(--bs-primary-bg-subtle, var(--bs-primary, #0d6efd));
+}
+.settings-panel {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: clamp(18px, 2.5vw, 30px);
+  overflow: hidden;
+}
+.settings-panel > header h1,
+.settings-panel > header h2,
+.settings-panel > h1,
+.settings-panel > h2 {
+  color: var(--bs-heading-color, var(--bs-body-color, inherit));
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 700;
+  margin: 0 0 22px;
+}
+.settings-panel header { margin-bottom: 16px; }
+.settings-panel .table-responsive { overflow-x: auto; }
+.settings-panel table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--bs-body-color);
+  --bs-table-border-color: var(--bs-border-color);
+  margin-bottom: 1.25rem;
+  vertical-align: middle;
+}
+.settings-panel .table thead th { white-space: nowrap; }
+.settings-panel form { max-width: 100%; }
+.settings-panel .form-control,
+.settings-panel .form-select { margin-bottom: 12px; }
+.settings-panel .btn { border-radius: 9px; }
+.settings-panel .flash { display: inline-block; margin: 0 0 14px; }
+.settings-panel .row { row-gap: 12px; }
+

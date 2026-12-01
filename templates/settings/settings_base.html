@@ -1,29 +1,22 @@
 {% extends 'base.html' %}
 
-{% block title %}
-Добавление нового ОЛТа
-{% endblock %}
+{% block title %}Настройки{% endblock %}
 
 {% block body %}
-<main class="d-flex flex-nowrap">
-<div class="main-card" >
-      <h2 class="text-center fs-4 fw-bold">Меню настроек</h2>
 
-    <hr>
-        <ul class="nav nav-pills flex-column mb-auto">
-
-    {% for m in menu %}
-    <li>
-        <a href="{{ m.url }}" class="nav-link link-body-emphasis">
+<main class="settings-layout">
+  <aside class="settings-sidebar">
+    <h2 class="settings-sidebar-title">Меню настроек</h2>
+    <ul class="nav nav-pills flex-column">
+      {% for m in menu %}
+      <li class="nav-item">
+        <a href="{{ m.url }}" class="nav-link {% if request.path == m.url %}active{% endif %}" {% if request.path == m.url %}aria-current="page"{% endif %}>
           {{ m.menuname }}
         </a>
       </li>
-    {% endfor %}
+      {% endfor %}
     </ul>
-    </hr>
-    
-  </div>
-
-{% block settings %}{% endblock %}
+  </aside>
+  {% block settings %}{% endblock %}
 </main>
 {% endblock %}

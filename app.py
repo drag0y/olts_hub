@@ -356,4 +356,8 @@ def save_config(oltid):
     
 
 if __name__ == "__main__":
-    app.run(debug=DEBUG, host=IP_SRV, port=PORT_SRV)
+    app.run(
+        debug=DEBUG, 
+        host=IP_SRV, 
+        port=PORT_SRV
+    )

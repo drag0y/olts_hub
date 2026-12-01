@@ -28,6 +28,7 @@ def get_subscriber(onu):
 
     if 'None' in MIKBILL_KEY or 'None' in MIKBILL_URL:
         return {
+            'onu': onu,
             'uid': uid,
             'state': state,
             'online': online,
@@ -45,11 +46,11 @@ def get_subscriber(onu):
     HEADERS = {"Authorization": MIKBILL_KEY}
 
     try:
-        response = requests.get(MIKBILL_URL+GET_URL, headers=HEADERS, verify=False)
+        response = requests.get(MIKBILL_URL+GET_URL, headers=HEADERS, verify=False, timeout=(2, 3))
         subscribers = json.loads(json.dumps(response.json(), indent=4))
 
     except requests.exceptions.ConnectionError as e:
-        state = f'Ошибка подключения к биллингу'
+        state = f'Ошибка подключения к биллингу!'
         subscribers = {
             'result': 'error',
         }
@@ -72,14 +73,18 @@ def get_subscriber(onu):
         1: 'Online',
     }
 
-    if subscribers['result'] == 'ok':
-        for s in subscribers['users']:
-            uid = s['uid']
-            state = state_id[s['state_id']]
-            online = online_id[s['online']]
-            address = s['address']
+    try:
+        if subscribers['result'] == 'ok':
+            for s in subscribers['users']:
+                uid = s['uid']
+                state = state_id[s['state_id']]
+                online = online_id[s['online']]
+                address = s['address']
+    except KeyError:
+        state = f'Ошибка, проверьте API ключ!'
 
     result = {
+        'onu': onu,
         'uid': uid,
         'state': state,
         'online': online,
