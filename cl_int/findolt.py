@@ -177,7 +177,6 @@ class FindOlt:
             with app.app_context():
                 for o in onu_list:
                     get_sub = get_subscriber(o['onu'])
-                    print(get_sub)
                     result.append(get_sub)
                 return result
 

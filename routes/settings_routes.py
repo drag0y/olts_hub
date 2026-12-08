@@ -117,7 +117,13 @@ def show_all_history():
     if userinfo['privilage'] == 'Administrator':
         menu = g.menucfg.getmenucfg(userinfo['privilage'])
         history = HistoryServiceDb().get_all_history()
-        return render_template('/settings/onuhistory_all.html', menu=menu, history=history)
+        deleted_onu = HistoryServiceDb().get_housekeeper()
+        return render_template(
+            '/settings/onuhistory_all.html', 
+            menu=menu, 
+            history=history, 
+            deleted_onu=len(deleted_onu)
+        )
     else:
         return redirect('/forbidden')
     
@@ -455,7 +461,7 @@ def olthub_settings_snmp():
 @settings_bp.route("/allhistory/delete")
 def delete_all_history():
     '''
-    Очистить всю таблицу с иторией сигналов
+    Очистить всю таблицу с историей сигналов
     '''
     userid = current_user.get_id()
     userinfo = UsersServiceDb().get_user(userid)
@@ -463,6 +469,22 @@ def delete_all_history():
         result = HistoryServiceDb().delete_all_history()
         flash(result)
         log_write(f"User: {userinfo['username']}; Action: CLEAR_ALL_HISTORY; Message: {result['message']}")
+        return redirect('/settings/allhistory')
+    else:
+        return redirect('/forbidden')
+
+
+@settings_bp.route("/housekeeper/delete")
+def delete_housekeeper():
+    '''
+    Очистить историю сигналов удалённых ОНУ
+    '''
+    userid = current_user.get_id()
+    userinfo = UsersServiceDb().get_user(userid)
+    if userinfo['privilage'] == 'Administrator':
+        result = HistoryServiceDb().housekeeper_delete()
+        flash(result)
+        log_write(f"User: {userinfo['username']}; Action: CLEAR_HOUSEKEEPER; Message: {result['message']}")
         return redirect('/settings/allhistory')
     else:
         return redirect('/forbidden')

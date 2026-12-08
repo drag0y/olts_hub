@@ -1,7 +1,7 @@
 {% extends 'settings/settings_base.html' %}
 
 {% block title %}
-Логи
+История сигналов
 {% endblock %}
 
 {% block settings %}
@@ -39,5 +39,21 @@
       </a>
     </div>
   </div>
+
+  <br>
+  ОНУ которых нет на ОЛТах: {{ deleted_onu }}
+  <div class="row">
+    <div class="col-md-6" style="text-align: left;">
+      <a 
+        href="/settings/housekeeper/delete" 
+        class="btn btn-warning"
+      >
+        Очистить историю сигналов
+      </a>
+    </div>
+  </div>
+
 </section>
+
+
 {% endblock %}

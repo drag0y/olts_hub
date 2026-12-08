@@ -44,7 +44,7 @@ app = Flask(__name__)
 
 app.config['SQLALCHEMY_DATABASE_URI'] = DATABASE
 app.config['SECRET_KEY'] = os.getenv('SECRET_KEY')
-app.config['APP_VERSION'] = 'v3.9'
+app.config['APP_VERSION'] = 'v3.10'
 
 app.json.ensure_ascii = False
 app.config.update({
@@ -74,15 +74,20 @@ def before_request():
     }
 
 
-app.register_blueprint(settings_bp)
-app.register_blueprint(oltinfo_bp)
-app.register_blueprint(onuinfo_bp)
-app.register_blueprint(api_onuinfo_bp)
-app.register_blueprint(api_oltsupdate_bp)
-app.register_blueprint(api_tg_auth_bp)
-app.register_blueprint(api_max_auth_bp)
-app.register_blueprint(api_oltinfo_bp)
-app.register_blueprint(api_portinfo_bp)
+blueprints = [
+    settings_bp,
+    oltinfo_bp,
+    onuinfo_bp,
+    api_onuinfo_bp,
+    api_oltsupdate_bp,
+    api_tg_auth_bp,
+    api_max_auth_bp,
+    api_oltinfo_bp,
+    api_portinfo_bp,
+]
+
+for bp in blueprints:
+    app.register_blueprint(bp)
 
 
 @app.context_processor

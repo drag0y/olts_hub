@@ -1,0 +1,43 @@
+{% extends 'settings/settings_base.html' %}
+
+{% block title %}
+История сигналов
+{% endblock %}
+
+{% block settings %}
+
+
+<section class="settings-panel">
+
+  {% for msg in get_flashed_messages() %}
+    {% if "error" in msg.result %}
+      <h3 class="text-center">
+        <span class="flash badge text-bg-danger">
+          {{msg.message}}
+        </span>
+      </h3>
+    {% else %}
+	  <h3 class="text-center">
+        <span class="flash badge text-bg-success">
+          {{msg.message}}
+        </span>
+      </h3>
+	{% endif %}
+  {% endfor %}
+
+  <header>
+    <h4 class="text-center fw-bold">История сигналов</h4>
+  </header>
+  Количество записей истории в базе: {{ history.history_count }}
+  <div class="row">
+    <div class="col-md-6" style="text-align: left;">
+      <a 
+        href="/settings/allhistory/delete" 
+        class="btn btn-danger"
+      >
+        Очистить всю историю сигналов
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

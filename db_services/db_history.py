@@ -2,7 +2,7 @@ from sqlalchemy import select, and_
 import datetime
 
 from models.base import db
-from models.models import History
+from models.models import History, Onu
 
 
 class HistoryServiceDb:
@@ -99,13 +99,55 @@ class HistoryServiceDb:
         Метод удаляет историю опросов
         '''
         del_history = db.session.execute(db.select(History)).scalars().all()
-        
+
         if del_history:
             for o in del_history:
                 db.session.delete(o)
         else:
             return {'result': 'error', 'message': 'Нет истории сигналов'}
-        
+
         db.session.commit()
 
         return {'result': 'success', 'message': 'История сигналов очищена'}
+
+
+    def get_housekeeper(self):
+            '''
+            Метод ищет историю удалённых ОНУ (ОНУ которых нет на ОЛТах)
+            '''
+            stmt = select(History).where(
+                ~select(Onu.onu)
+                .where(
+                    Onu.onu == History.onu,
+                    Onu.olt_id == History.olt_id
+                )
+                .exists()
+            )
+            result = db.session.scalars(stmt).all()
+
+            return result
+
+
+    def housekeeper_delete(self):
+        '''
+        Метод удаляет историю удалённых ОНУ (ОНУ которых нет на ОЛТах)
+        '''
+        stmt = select(History).where(
+            ~select(Onu.onu)
+            .where(
+                Onu.onu == History.onu,
+                Onu.olt_id == History.olt_id
+            )
+            .exists()
+        )
+        findonu = db.session.execute(stmt).scalars().all()
+        
+        if findonu:
+            for o in findonu:
+                db.session.delete(o)
+        else:
+            return {'result': 'error', 'message': f'Нет истории сигналов'}
+        
+        db.session.commit()
+
+        return {'result': 'success', 'message': f'История сигналов очищена'}
