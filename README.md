@@ -11,7 +11,10 @@ BDCOM 33xx, 36xx (EPON, GPON).\
 ~~C-DATA (EPON, GPON)~~.
 С версии 3.0 ОЛТы C-DATA не поддерживаются, т.к. у меня нет на сети ОЛТов этой фирмы, и нет возможности для тестов. 
 
-С версии 3.6 появилась возможность подключить [телеграм бота](https://github.com/drag0y/olts_hub_tg_bot)
+С версии 3.6 появилась возможность подключить [телеграм бота](https://github.com/drag0y/olts_hub_tg_bot)  
+С версии 3.8 появилась возможность подключить [макс бота](https://github.com/drag0y/olts_hub_max_bot)  
+
+[Программа](https://github.com/drag0y/olts_hub_ont_registrator) для регистрации ONT/ONU на ОЛТах Huawei.  
 
 Полный список моделей и версий можно посмотреть в [файле](docs/platforms.md).
 
